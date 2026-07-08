@@ -1,0 +1,73 @@
+.nav-item::first-letter {
+    color: #a00; 
+}
+
+a.nav-item:not(:hover) {
+    display: block;
+    color: black;
+}
+
+a:hover {
+    color: #fff;
+}
+
+html, body {
+    min-height: 100vh;
+}
+
+sup {
+    font-size: 0.5rem;
+    vertical-align: super;
+}
+
+.cc-sup {
+    font-size: 0.8rem;
+}
+
+.box {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    box-shadow: 0.8rem 0.8rem 0 #000000;
+}
+
+.centerbox {
+    margin: auto;
+    margin-top: 2rem;
+    width: 50%;
+    background-color: #aaa;
+    color: black;
+}
+
+.errorbox {
+    position: absolute; 
+    right: 2rem; 
+    top: 2rem; 
+    background-color: #a00;
+}
+
+.bg-green {
+    background-color: green;
+}
+
+.toggle-label {
+    cursor: pointer;
+}
+
+.toggle-label:hover {
+    background-color: black;
+    color: #fff;
+}
+
+.toggle-label:not(:hover) > div::first-letter {
+    color: #a00;
+}
+
+.checkbox::before {
+    content: "[ ]";
+}
+
+input[type=checkbox]:checked + label .checkbox::before {
+    content: "[X]";
+}

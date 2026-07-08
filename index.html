@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html land="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <title>Welcome to Dionysus13!</title>
+        <noscript>
+            <style>
+                body { 
+                visibility: visible; 
+                }
+            </style>
+        </noscript>
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/bootstrap-reboot.min.css">
+        <link rel="stylesheet" href="css/386-fix.css">
+        <link rel="stylesheet" href="css/custom.css">
+
+        <script>
+            function togglefancy() {
+                setCookie("fastload", getCookie("fastload") === "true" ? "false" : "true")
+            }
+            
+            function setCookie(cname, cvalue, exdays) {
+                const d = new Date();
+                d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+                let expires = "expires="+d.toUTCString();
+                document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+            }
+
+            function getCookie(cname) {
+                let name = cname + "=";
+                let ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) == ' ') {
+                        c = c.substring(1);
+                    }
+                    if (c.indexOf(name) == 0) {
+                        return c.substring(name.length, c.length);
+                    }
+                }
+                return "";
+            }
+
+            function signMeUp() {
+                let data = JSON.stringify({
+                    email: $("#newsletter-email").val(),
+                    list_uuids: ["bd5939c8-60c9-4d87-a754-f61818327740"], // Dionysus newsletter mailing list
+                });
+
+                let request = new XMLHttpRequest();
+                request.open("POST", "https://mlist.dionysus13.net/api/public/subscription");
+                request.setRequestHeader("Content-Type", "application/json");
+                request.onerror = () => {
+                    $("#errorbox").prop("innerText", `${request.status}: ${request.statusText}`);
+                    $("#errorbox").prop("hidden", false);
+                };
+                request.onload = () => {
+                    let data = JSON.parse(request.response);
+                    if (!data) {
+                        $("#errorbox").prop("innerText", "An unexpected error occurred, and no response data was recieved!")
+                        console.log(request.response)
+                    }
+                    else {
+                        $("#errorbox").prop("class", $("#errorbox").prop("class") + " bg-green");
+                        $("#errorbox").prop("innerText", data.data.has_optin ? 
+                            "Check your inbox for the verification email" :
+                            "You're already subscribed!"
+                        );
+                    }
+                    $("#errorbox").prop("hidden", false);
+                };
+                request.send(data);
+            }
+                
+            var fastLoad = getCookie("fastload") === "true";
+
+            _386 = { fastLoad: fastLoad, speedFactor: 2 };
+
+            document.addEventListener("keydown", (e) => {
+                if (document.activeElement.nodeName?.toLowerCase() === "input") {
+                    return;
+                }
+                switch(e.key) {
+                    case "g":
+                        window.open("https://github.com/DionysusSS13/Dionysus", "_blank").focus();
+                        break;
+                    case "w":
+                        window.open("https://wiki.dionysus13.net/", "_blank").focus();
+                        break;
+                    case "f":
+                        window.open("https://forum.dionysus13.net/", "_blank").focus();
+                        break;
+                    case "p":
+                        window.open("https://mlist.dionysus13.net/archive", "_blank").focus();
+                        break;
+                    case "d":
+                        window.open("https://discord.gg/NqscbzTtnx", "_blank").focus();
+                        break;
+                    case "t":
+                        togglefancy();
+                        $("#toggle-fancy").prop("checked", !$("#toggle-fancy").prop("checked"))
+                        break;
+                    case "n":
+                        if (!$("#newsletter-email").get().val) {
+                            $("#errorbox").prop("innerText", "You need to enter an email!");
+                            $("#errorbox").prop("hidden", false);
+                            return;
+                        }
+                        signMeUp();
+                }
+            })
+        </script>
+
+    </head>
+    <body style="visibility: hidden">
+        <header class="navbar navbar-expand navbar-light bg-light flex-column flex-md-row" style="position: relative">
+            <ul class="navbar-nav flex-row">
+                <li><a class="navbar-brand" href="https://dionysus13.net/">DY-DOS v1.0</a></li>
+                <li><a class="nav-item" href="https://github.com/DionysusSS13/Dionysus">GitHub</a></li>
+                <li><a class="nav-item" href="https://wiki.dionysus13.net/">Wiki</a></li>
+                <li><a class="nav-item" href="https://forum.dionysus13.net/">Forum</a></li>
+                <li><a class="nav-item" href="https://discord.gg/NqscbzTtnx">Discord</a></li>
+                <li><a class="nav-item" href="https://mlist.dionysus13.net/archive">Previous Newsletters</a></li>
+            </ul>
+            <ul class="navbar-nav flex-row" style="position: absolute; right: 0px; margin-right: 10px">
+                <li><input id="newsletter-email" type="email" style="height: 0.9rem; width: 13rem" placeholder="example@sunmacro.megacorp"></li>
+                <li><a class="btn nav-item" href="#" onclick="signMeUp()" style="height: 0.9rem;">Newsletter Signup</a></li>
+                <div hidden id="errorbox" class="box errorbox">Test</div>
+            </ul>
+        </header>
+
+        <div class="box centerbox" style="white-space: preserve;"><div style="width: 100%; text-align: center;">[ INFO ]</div>
+        
+<b>Welcome to Dionysus 13!</b>
+
+<span style="color: darkslategray">> "Do you yearn for your roots? Or do you simply drink the blood that is spilled upon them?"</span>
+
+- Dionysus is an ambitious project to redesign SS13 and return it to its roots as an in-depth atmospheric and job simulator, through careful architecture of well thought out, performant game systems designed from scratch, set in a cassette-futurism setting themed after the likes of <span style="color: darkslategray">PREY(2016)</span>, <span style="color: darkslategray">Alien Isolation</span>, and <span style="color: darkslategray">OSTRANAUTS</span>. Mature content, for mature players, heavily focused on inter-player roleplay and interactions.
+
+<b>How do I play?</b>
+
+- To play on our server; you will need the <a href="https://www.byond.com/download/build/516/516.1659_byond.exe">BYOND (Dreamseeker) client, of at least 516.1659 &lbrack;LINK&rbrack;</a>. You will need to whitelist on our Discord, linked above, before playing, due to the mature content in our server.
+
+<b>Where can I learn more about the server?</b>
+
+- You can join our community by joining the discord, or by joining the forums. You can assist development by going to the Github, or contribute to the wiki with the above links.
+        </div>
+
+        <div class="box centerbox" style="white-space: preserve;"><div style="width: 100%; text-align: center;">[ SERVERS ]</div>
+
+[ INTERSTELLAR ANSIBLE STATUS UNAVAILABLE ]
+[ PLEASE SEE YOUR NEAREST SOL MACROSYSTEMS REPRESENTATIVE FOR MORE INFORMATION ON THIS ERROR. ]</div>
+
+        <div class="box centerbox" style="overflow: hidden; margin-bottom: 3rem;">
+            <marquee style="font-size: 6px; white-space: preserve; line-height: 7px; width: 100%; min-width: 60rem; margin-left: -1rem">
+__    __             __             ______   __                      __                  __       __                                                    ______                  __      __                                     ______                                 __  __  __  __ 
+|  \  |  \           |  \           /      \ |  \                    |  \                |  \  _  |  \                                                  |      \                |  \    /  \                                   /      \                               |  \|  \|  \|  \
+| $$  | $$  ______  _| $$_         |  $$$$$$\ \$$ _______    ______  | $$  ______        | $$ / \ | $$  ______   ______ ____    ______   _______         \$$$$$$ _______         \$$\  /  $$______   __    __   ______        |  $$$$$$\  ______    ______    ______  | $$| $$| $$| $$
+| $$__| $$ /      \|   $$ \        | $$___\$$|  \|       \  /      \ | $$ /      \       | $$/  $\| $$ /      \ |      \    \  /      \ |       \         | $$  |       \         \$$\/  $$/      \ |  \  |  \ /      \       | $$__| $$ /      \  /      \  |      \ | $$| $$| $$| $$
+| $$    $$|  $$$$$$\\$$$$$$         \$$    \ | $$| $$$$$$$\|  $$$$$$\| $$|  $$$$$$\      | $$  $$$\ $$|  $$$$$$\| $$$$$$\$$$$\|  $$$$$$\| $$$$$$$\        | $$  | $$$$$$$\         \$$  $$|  $$$$$$\| $$  | $$|  $$$$$$\      | $$    $$|  $$$$$$\|  $$$$$$\  \$$$$$$\| $$| $$| $$| $$
+| $$$$$$$$| $$  | $$ | $$ __        _\$$$$$$\| $$| $$  | $$| $$  | $$| $$| $$    $$      | $$ $$\$$\$$| $$  | $$| $$ | $$ | $$| $$    $$| $$  | $$        | $$  | $$  | $$          \$$$$ | $$  | $$| $$  | $$| $$   \$$      | $$$$$$$$| $$   \$$| $$    $$ /      $$ \$$ \$$ \$$ \$$
+| $$  | $$| $$__/ $$ | $$|  \      |  \__| $$| $$| $$  | $$| $$__| $$| $$| $$$$$$$$      | $$$$  \$$$$| $$__/ $$| $$ | $$ | $$| $$$$$$$$| $$  | $$       _| $$_ | $$  | $$          | $$  | $$__/ $$| $$__/ $$| $$            | $$  | $$| $$      | $$$$$$$$|  $$$$$$$ __  __  __  __ 
+| $$  | $$ \$$    $$  \$$  $$       \$$    $$| $$| $$  | $$ \$$    $$| $$ \$$     \      | $$$    \$$$ \$$    $$| $$ | $$ | $$ \$$     \| $$  | $$      |   $$ \| $$  | $$          | $$   \$$    $$ \$$    $$| $$            | $$  | $$| $$       \$$     \ \$$    $$|  \|  \|  \|  \
+ \$$   \$$  \$$$$$$    \$$$$         \$$$$$$  \$$ \$$   \$$ _\$$$$$$$ \$$  \$$$$$$$       \$$      \$$  \$$$$$$  \$$  \$$  \$$  \$$$$$$$ \$$   \$$       \$$$$$$ \$$   \$$           \$$    \$$$$$$   \$$$$$$  \$$             \$$   \$$ \$$        \$$$$$$$  \$$$$$$$ \$$ \$$ \$$ \$$
+                                                           |  \__| $$                                                                                                                                                                                                                 
+                                                            \$$    $$                                                                                                                                                                                                                 
+                                                             \$$$$$$                                                                                                                                                                                                                  </marquee>
+        (thematic banners here when they're done)
+        </div>
+
+        <footer class="bg-light" style="position: fixed; bottom: 0px; width: 100%;">
+            If you suspect unauthorized access, report it to your local Sol Macrosystems<sup>tm</sup><span class="cc-sup">®©℗</span>☮ representative.
+            <span style="user-select: none; float: right;">
+                <input hidden id="toggle-fancy" type="checkbox" onclick="togglefancy()"/>
+                <label class="toggle-label" for="toggle-fancy"><span class="checkbox"></span><div style="display: inline-block">Toggle Fast Loading</div></label>
+            </span>
+        </footer>
+        
+        <script src="js/jquery-3.4.1.slim.min.js.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            $("#toggle-fancy").prop("checked", fastLoad);
+        </script>
+    </body>
+</html>
